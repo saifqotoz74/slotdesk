@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlotDesk - appointment booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>SlotDesk</h1>
+  <nav>
+    <button data-view="book" class="active">Book</button>
+    <button data-view="admin">Owner dashboard</button>
+    <button id="lang">عربي</button>
+  </nav>
+</header>
+<main>
+  <section id="book" class="view">
+    <div class="card">
+      <h2 data-i="pick">1. Pick a service</h2>
+      <div id="services" class="chips"></div>
+    </div>
+    <div class="card">
+      <h2 data-i="date">2. Pick a day</h2>
+      <input type="date" id="day">
+      <div id="slots" class="slots"></div>
+    </div>
+    <div class="card">
+      <h2 data-i="you">3. Your details</h2>
+      <form id="form">
+        <input id="name" required data-p="name" placeholder="Full name">
+        <input id="phone" required data-p="phone" placeholder="Phone" inputmode="tel" pattern="[0-9+ ]{8,15}">
+        <button class="primary" data-i="confirm">Confirm booking</button>
+      </form>
+      <p id="msg" class="msg"></p>
+    </div>
+  </section>
+  <section id="admin" class="view" hidden>
+    <div class="card">
+      <h2 data-i="upcoming">Upcoming bookings</h2>
+      <table id="table"><thead><tr><th>Date</th><th>Time</th><th>Service</th><th>Client</th><th>Phone</th><th></th></tr></thead><tbody></tbody></table>
+      <p id="empty" class="muted"></p>
+    </div>
+    <div class="card">
+      <h2 data-i="settings">Services and hours</h2>
+      <form id="svcform" class="row">
+        <input id="sname" placeholder="Service name" required>
+        <input id="smin" type="number" min="10" step="5" value="30" required>
+        <button class="primary">Add service</button>
+      </form>
+      <div class="row">
+        <label>Opens <input type="time" id="open"></label>
+        <label>Closes <input type="time" id="close"></label>
+        <label>Closed days <span id="off"></span></label>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
